@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="glass-container result-content">
+            <div class="score-summary">
+                <h1>Quiz Complete!</h1>
+                <div class="score-circle">
+                    <span class="big-score">{{ score }}</span>
+                    <span class="total-score">/ {{ total }}</span>
+                </div>
+            </div>
+
+            <div class="feedback-list">
+                {% for item in feedback %}
+                <div class="feedback-item {{ 'correct' if item.is_correct else 'incorrect' }}">
+                    <div class="status-icon">
+                        {% if item.is_correct %}✓{% else %}✕{% endif %}
+                    </div>
+                    <div class="feedback-details">
+                        <p class="q-text">{{ item.question }}</p>
+                        <p class="ans-line">Your Answer: <span class="bold">{{ item.user_answer or 'None' }}</span></p>
+                        {% if not item.is_correct %}
+                        <p class="correct-line">Correct: <span class="highlight">{{ item.correct_answer }}</span> ({{
+                            item.options[item.correct_answer] }})</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <a href="/" class="restart-btn">Try Another Topic</a>
+        </div>
+    </div>
+</body>
+
+</html>

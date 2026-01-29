@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: {{ topic }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="glass-container quiz-content">
+            <header>
+                <div class="badge">Quiz</div>
+                <h2>{{ topic }}</h2>
+            </header>
+
+            <form method="POST" action="/submit">
+                {% for q in questions %}
+                <div class="question-card">
+                    <h3 class="q-title"><span class="q-num">{{ loop.index }}</span> {{ q.question }}</h3>
+                    <div class="options-grid">
+                        {% for key, val in q.options.items() %}
+                        <label class="option-label">
+                            <input type="radio" name="q_{{ q.id }}" value="{{ key }}">
+                            <div class="option-card">
+                                <span class="key-badge">{{ key }}</span>
+                                <span class="val-text">{{ val }}</span>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="action-bar">
+                    <button type="submit" class="submit-btn">Submit Answers</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

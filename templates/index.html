@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="glass-container">
+            <h1>AI Quiz Agent</h1>
+            <p class="subtitle">Powered by CrewAI & DeepSeek R1</p>
+            
+            {% if error %}
+                <div class="error-msg">{{ error }}</div>
+            {% endif %}
+            
+            <form method="POST" action="/" class="topic-form">
+                <div class="input-group">
+                    <input type="text" name="topic" placeholder="What do you want to learn about?" required autocomplete="off">
+                </div>
+                <button type="submit" id="generate-btn">
+                    <span>Generate Quiz</span>
+                </button>
+            </form>
+            
+            <div id="loading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Consulting the AI knowledge base...</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', function() {
+            document.getElementById('loading').style.display = 'flex';
+            document.querySelector('form').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
